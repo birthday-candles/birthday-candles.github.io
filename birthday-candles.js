@@ -687,13 +687,18 @@ class BirthdayCandles extends HTMLElement {
     BirthdayCandles.saveMicTest({ threshold: this.threshold });
     this.run++;
     this.stopAudio();
-    this.showScreen("party");
-    this.status.textContent = "Microphone ready: the cake knows how strong your blow is. Make it yours above!";
+    this.returnFromMicTest();
+    this.status.textContent = this.cakeLink ? "Microphone ready. Tap to light the candles!" : "Microphone ready: the cake knows how strong your blow is. Make it yours above!";
   }
 
   skipMicTest() {
     if (!this.threshold) BirthdayCandles.saveMicTest({ skipped: true });
-    this.showScreen("party");
+    this.returnFromMicTest();
+  }
+
+  // Back to where the Microphone test was opened from: the Cake link's cake, or the form.
+  returnFromMicTest() {
+    this.showScreen(this.cakeLink ? "link" : "party");
   }
 
   endMicTest(text, startLabel) {
@@ -739,6 +744,7 @@ class BirthdayCandles extends HTMLElement {
       if (run !== this.run) return;
       this.meter.hidden = false;
       this.meterNote(`${this.micProblem(error)} Use the button, or test the microphone below.`);
+      this.micAgain.hidden = false; // the note points to it, also mid-Celebration and on a Cake link
     }
   }
 
