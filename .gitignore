@@ -7,6 +7,9 @@ bin-release/
 # Other files and folders
 .settings/
 
+# Claude Code personal settings (shared settings in .claude/settings.json are committed)
+.claude/settings.local.json
+
 # Executables
 *.swf
 *.air
