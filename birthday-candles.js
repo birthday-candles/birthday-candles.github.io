@@ -23,9 +23,10 @@ class BirthdayCandles extends HTMLElement {
       <style>
         :host { display: block; min-height: 100vh; color: #f3e3e8; font-family: ui-rounded, "Trebuchet MS", sans-serif; }
         * { box-sizing: border-box; }
+        page-wrap, eyebrow-text, level-meter, meter-track, meter-fill, meter-mark, mic-actions, cake-screen, cake-reveal, cake-scene, cake-3d, cake-stand, cake-shadow, cake-side, cake-drips, base-border, cake-top, top-border, cake-candles, after-actions, cake-drip, cake-rosette, cake-candle { display: block; }
         .page { position: relative; min-height: 100vh; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #6a4159 0, #46283a 50%, #2a1723 100%); }
-        .wrap { position: relative; z-index: 1; width: min(100% - 32px, 620px); margin: auto; padding: 46px 0 35px; text-align: center; }
-        .eyebrow { color: #f4a9b4; font-size: .75rem; font-weight: bold; letter-spacing: .22em; text-transform: uppercase; }
+        page-wrap { position: relative; z-index: 1; width: min(100% - 32px, 620px); margin: auto; padding: 46px 0 35px; text-align: center; }
+        eyebrow-text { color: #f4a9b4; font-size: .75rem; font-weight: bold; letter-spacing: .22em; text-transform: uppercase; }
         h1 { margin: 12px 0 8px; color: #fff3f5; font-family: Georgia, serif; font-size: clamp(2.4rem, 8vw, 4rem); font-weight: normal; line-height: 1.05; }
         .intro { margin: 0 0 24px; color: #dcc2cd; line-height: 1.5; }
         form { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 10px; }
@@ -38,43 +39,43 @@ class BirthdayCandles extends HTMLElement {
         button:hover { background: #d16f7d; }
         button:active { transform: translateY(3px); box-shadow: 0 2px 0 #b45f6d; }
         button:disabled { opacity: .55; cursor: default; }
-        .scene { position: relative; width: min(100%, 560px); margin: 8px auto 0; }
+        cake-scene { position: relative; width: min(100%, 560px); margin: 8px auto 0; }
         .sparkle { position: absolute; color: #f6d58a; font-size: 24px; text-shadow: 0 0 10px #f6d58a99; }
         .s1 { top: 12%; left: 2%; } .s2 { top: 22%; right: 1%; font-size: 17px; } .s3 { top: 2%; right: 18%; font-size: 13px; }
         /* The cake is drawn in container units: 1cqw = 1% of the cake's width. --rx, --ry, --ty come from the script. */
-        .cake3d { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 100 / 93; }
-        .stand { position: absolute; left: 0; top: calc(var(--ty) + 28cqw - var(--ry) - 3cqw); width: 100cqw; height: calc(var(--ry) * 2 + 6cqw); border-radius: 50%; background: radial-gradient(ellipse at 50% 38%, #ffffff, #eee7ee 55%, #c9bccb 100%); box-shadow: 0 1.6cqw 0 #a493a8, 0 3cqw 0 #6d5470, 0 6cqw 7cqw #0000008c; }
-        .shadow { position: absolute; left: calc(50cqw - var(--rx) - 2cqw); top: calc(var(--ty) + 25cqw - var(--ry) * .7); width: calc(var(--rx) * 2 + 4cqw); height: calc(var(--ry) * 1.9); border-radius: 50%; background: radial-gradient(ellipse, #3d24335e 40%, #0000 70%); }
+        cake-3d { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 100 / 93; }
+        cake-stand { position: absolute; left: 0; top: calc(var(--ty) + 28cqw - var(--ry) - 3cqw); width: 100cqw; height: calc(var(--ry) * 2 + 6cqw); border-radius: 50%; background: radial-gradient(ellipse at 50% 38%, #ffffff, #eee7ee 55%, #c9bccb 100%); box-shadow: 0 1.6cqw 0 #a493a8, 0 3cqw 0 #6d5470, 0 6cqw 7cqw #0000008c; }
+        cake-shadow { position: absolute; left: calc(50cqw - var(--rx) - 2cqw); top: calc(var(--ty) + 25cqw - var(--ry) * .7); width: calc(var(--rx) * 2 + 4cqw); height: calc(var(--ry) * 1.9); border-radius: 50%; background: radial-gradient(ellipse, #3d24335e 40%, #0000 70%); }
         /* Buttercream sides: cylinder shading, light spatula strokes, a little darker towards the base. */
-        .side { position: absolute; left: calc(50cqw - var(--rx)); top: var(--ty); width: calc(var(--rx) * 2); height: calc(25cqw + var(--ry)); border-radius: 0 0 var(--rx) var(--rx) / 0 0 var(--ry) var(--ry);
+        cake-side { position: absolute; left: calc(50cqw - var(--rx)); top: var(--ty); width: calc(var(--rx) * 2); height: calc(25cqw + var(--ry)); border-radius: 0 0 var(--rx) var(--rx) / 0 0 var(--ry) var(--ry);
           background: linear-gradient(to right, #6b2f4a59, #0000 18%, #ffffff47 40%, #ffffff14 52%, #0000 70%, #6b2f4a66), repeating-linear-gradient(90deg, #ffffff12 0 .6cqw, #0000 .6cqw 2.3cqw, #a0405a0d 2.3cqw 2.8cqw, #0000 2.8cqw 4.1cqw), linear-gradient(#0000 55%, #b8607618), #f2b9c6; }
-        .drip { position: absolute; border-radius: 0 0 999px 999px; background: linear-gradient(to right, #ffffff, #fff5f7 55%, #e9cdd6); box-shadow: 0 .4cqw .6cqw #7a3a5326; }
-        .top { position: absolute; left: calc(50cqw - var(--rx)); top: calc(var(--ty) - var(--ry)); width: calc(var(--rx) * 2); height: calc(var(--ry) * 2); border-radius: 50%; background: radial-gradient(ellipse at 40% 35%, #ffffff, #fff6f8 45%, #f6e2e8 80%, #ecccd6); box-shadow: inset 0 -.8cqw 1.2cqw #d9a9b866; }
+        cake-drip { position: absolute; border-radius: 0 0 999px 999px; background: linear-gradient(to right, #ffffff, #fff5f7 55%, #e9cdd6); box-shadow: 0 .4cqw .6cqw #7a3a5326; }
+        cake-top { position: absolute; left: calc(50cqw - var(--rx)); top: calc(var(--ty) - var(--ry)); width: calc(var(--rx) * 2); height: calc(var(--ry) * 2); border-radius: 50%; background: radial-gradient(ellipse at 40% 35%, #ffffff, #fff6f8 45%, #f6e2e8 80%, #ecccd6); box-shadow: inset 0 -.8cqw 1.2cqw #d9a9b866; }
         /* Piped buttercream rosettes: a swirl of ridges on a lit dome, squashed for perspective. */
-        .rosette { position: absolute; width: var(--size); height: calc(var(--size) * .72); translate: -50% -60%; border-radius: 50%;
+        cake-rosette { position: absolute; width: var(--size); height: calc(var(--size) * .72); translate: -50% -60%; border-radius: 50%;
           background: repeating-conic-gradient(from var(--turn), #ffffff00 0 14deg, #c9839833 14deg 24deg), radial-gradient(circle at 42% 32%, #ffffff 0 12%, #ffe9ef 35%, #f4bfcd 70%, #db97aa); box-shadow: 0 .35cqw .5cqw #7a3a5340; }
-        .rosette.white { background: repeating-conic-gradient(from var(--turn), #ffffff00 0 14deg, #c9a2ae33 14deg 24deg), radial-gradient(circle at 42% 32%, #ffffff 0 20%, #fbf2f5 50%, #ead3db 85%); }
-        .candles { position: absolute; inset: 0; }
-        .candle { position: absolute; width: var(--w); height: var(--h); translate: -50% -100%; scale: var(--s); transform-origin: 50% 100%; border-radius: calc(var(--w) * .3) calc(var(--w) * .3) 1px 1px; background: linear-gradient(to right, #0000002a, #0000 35%, #ffffff70 50%, #0000 65%, #0000002a), repeating-linear-gradient(-35deg, var(--color) 0 calc(var(--w) * .6), #fff5e8 0 calc(var(--w) * 1.1)); animation: drop var(--duration) cubic-bezier(.2,.7,.25,1) var(--delay) both; }
-        .candle::before { content: ""; position: absolute; left: 50%; top: calc(var(--w) * -.55); width: max(1px, calc(var(--w) * .18)); height: calc(var(--w) * .6); translate: -50% 0; background: #4f3a3e; }
+        cake-rosette.white { background: repeating-conic-gradient(from var(--turn), #ffffff00 0 14deg, #c9a2ae33 14deg 24deg), radial-gradient(circle at 42% 32%, #ffffff 0 20%, #fbf2f5 50%, #ead3db 85%); }
+        cake-candles { position: absolute; inset: 0; }
+        cake-candle { position: absolute; width: var(--w); height: var(--h); translate: -50% -100%; scale: var(--s); transform-origin: 50% 100%; border-radius: calc(var(--w) * .3) calc(var(--w) * .3) 1px 1px; background: linear-gradient(to right, #0000002a, #0000 35%, #ffffff70 50%, #0000 65%, #0000002a), repeating-linear-gradient(-35deg, var(--color) 0 calc(var(--w) * .6), #fff5e8 0 calc(var(--w) * 1.1)); animation: drop var(--duration) cubic-bezier(.2,.7,.25,1) var(--delay) both; }
+        cake-candle::before { content: ""; position: absolute; left: 50%; top: calc(var(--w) * -.55); width: max(1px, calc(var(--w) * .18)); height: calc(var(--w) * .6); translate: -50% 0; background: #4f3a3e; }
         .flame { position: absolute; left: 50%; top: calc(var(--w) * -2.4); width: calc(var(--w) * 1.1); height: calc(var(--w) * 1.9); margin-left: calc(var(--w) * -.55); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(ellipse at 50% 72%, #fffbe6, #ffc968 55%, #ff9f43); box-shadow: 0 0 calc(var(--w) * 1.6) calc(var(--w) * .5) #ffd78bcc; transform-origin: 50% 100%; animation: flicker .6s ease-in-out infinite alternate; }
         .out .flame { display: none; }
         @keyframes drop { from { opacity: 0; transform: translateY(-40cqw); } to { opacity: 1; transform: none; } }
         @keyframes flicker { from { transform: rotate(-4deg); } to { transform: rotate(4deg) scaleY(.85); } }
         .status { min-height: 3em; margin: 0 auto 12px; color: #ecd6de; line-height: 1.5; }
-        .meter { display: grid; gap: 6px; width: min(100%, 260px); margin: 0 auto 16px; color: #ecd3dc; font-size: .75rem; font-weight: bold; letter-spacing: .04em; }
-        .meter-track { position: relative; height: 12px; border-radius: 6px; background: #ffffff26; overflow: hidden; }
-        .meter-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: #b99ab5; }
-        .meter-fill.strong { background: #f6c56b; }
-        .meter-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff3f5; }
+        level-meter { display: grid; gap: 6px; width: min(100%, 260px); margin: 0 auto 16px; color: #ecd3dc; font-size: .75rem; font-weight: bold; letter-spacing: .04em; }
+        meter-track { position: relative; height: 12px; border-radius: 6px; background: #ffffff26; overflow: hidden; }
+        meter-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: #b99ab5; }
+        meter-fill.strong { background: #f6c56b; }
+        meter-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff3f5; }
         .mic-test { margin: 0 auto 26px; padding: 22px 22px 16px; border: 1px solid #ffffff2e; border-radius: 18px; background: #ffffff12; }
         .mic-test h2 { margin: 0 0 8px; color: #fff3f5; font-family: Georgia, serif; font-size: 1.4rem; font-weight: normal; }
         .mic-text { margin: 0 auto 14px; max-width: 30em; color: #e5ccd6; line-height: 1.5; }
-        .mic-test .meter { margin-bottom: 14px; }
+        .mic-test level-meter { margin-bottom: 14px; }
         .blow-dots { display: flex; justify-content: center; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
         .blow-dots li { width: 16px; height: 16px; border: 2px solid #ffffff59; border-radius: 50%; transition: background .2s; }
         .blow-dots li.done { border-color: #f6c56b; background: #f6c56b; }
-        .mic-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        mic-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
         .link { min-height: 0; padding: 4px 10px; background: none; box-shadow: none; color: #f2b8c6; font-weight: normal; text-decoration: underline; }
         .link:hover { background: none; color: #fff3f5; }
         .link:active { transform: none; box-shadow: none; }
@@ -86,9 +87,9 @@ class BirthdayCandles extends HTMLElement {
         .secondary { background: #9d7fa6; box-shadow: 0 5px 0 #765b80; }
         .secondary:hover { background: #8e7097; }
         .secondary:active { box-shadow: 0 2px 0 #765b80; }
-        .reveal { margin: 4px 0 6px; }
+        cake-reveal { margin: 4px 0 6px; }
         .reveal-text { margin: 0 0 14px; color: #fff3f5; font-family: Georgia, serif; font-size: 1.6rem; }
-        .after { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px; }
+        after-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px; }
         .blow { background: #9d7fa6; box-shadow: 0 5px 0 #765b80; }
         .blow:hover { background: #8e7097; }
         .hint { margin-top: 20px; color: #b893a5; font-size: .8rem; }
@@ -98,22 +99,22 @@ class BirthdayCandles extends HTMLElement {
         @media (prefers-reduced-motion: reduce) { .candle, .flame { animation-duration: .01ms; animation-delay: 0ms; animation-iteration-count: 1; } }
       </style>
       <main class="page">
-        <div class="wrap">
-          <div class="eyebrow">A little wish, just for you</div>
+        <page-wrap>
+          <eyebrow-text>A little wish, just for you</eyebrow-text>
           <h1>Make a wish.</h1>
           <p class="intro">A little cake for a big celebration.</p>
           <section class="mic-test" aria-labelledby="mic-title">
             <h2 id="mic-title">First, a quick microphone test</h2>
             <p class="mic-text" role="status" aria-live="polite">You'll blow the candles out by blowing at your screen. First we listen to the room for a moment, then you blow 3 times so the cake knows how strong your blow is.</p>
-            <div class="meter test-meter" hidden aria-hidden="true">
+            <level-meter class="test-meter" hidden aria-hidden="true">
               <span class="meter-label">Microphone level</span>
-              <div class="meter-track"><div class="meter-fill"></div><div class="meter-mark" hidden></div></div>
-            </div>
+              <meter-track><meter-fill></meter-fill><meter-mark hidden></meter-mark></meter-track>
+            </level-meter>
             <ol class="blow-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
-            <div class="mic-actions">
+            <mic-actions>
               <button type="button" class="mic-start">Start microphone test</button>
               <button type="button" class="link mic-skip">Skip the test</button>
-            </div>
+            </mic-actions>
             <details class="mic-help">
               <summary>How to turn on the microphone</summary>
               <ul>
@@ -126,7 +127,7 @@ class BirthdayCandles extends HTMLElement {
               </ul>
             </details>
           </section>
-          <div class="party" hidden>
+          <cake-screen hidden>
           <form>
             <label>Name <input name="name" maxlength="80" placeholder="Birthday person" autocomplete="given-name"></label>
             <label>Count by <select name="mode"><option value="count">Candles</option><option value="date">Birth date</option></select></label>
@@ -136,37 +137,37 @@ class BirthdayCandles extends HTMLElement {
             <button type="submit">Celebrate</button>
             <button type="button" class="secondary share">Share</button>
           </form>
-          <div class="reveal" hidden>
+          <cake-reveal hidden>
             <p class="reveal-text"></p>
             <button type="button" class="light">Tap to light the candles</button>
-          </div>
-          <div class="scene" aria-hidden="true">
+          </cake-reveal>
+          <cake-scene aria-hidden="true">
             <span class="sparkle s1">✳</span><span class="sparkle s2">✦</span><span class="sparkle s3">✦</span>
-            <div class="cake3d">
-              <div class="stand"></div>
-              <div class="shadow"></div>
-              <div class="side"></div>
-              <div class="drips"></div>
-              <div class="base-border"></div>
-              <div class="top"></div>
-              <div class="top-border"></div>
-              <div class="candles"></div>
-            </div>
-          </div>
+            <cake-3d>
+              <cake-stand></cake-stand>
+              <cake-shadow></cake-shadow>
+              <cake-side></cake-side>
+              <cake-drips></cake-drips>
+              <base-border></base-border>
+              <cake-top></cake-top>
+              <top-border></top-border>
+              <cake-candles></cake-candles>
+            </cake-3d>
+          </cake-scene>
           <p class="status" role="status" aria-live="polite">Your cake is waiting. Make it yours above!</p>
-          <div class="meter cake-meter" hidden aria-hidden="true">
+          <level-meter class="cake-meter" hidden aria-hidden="true">
             <span class="meter-label">Blow strength</span>
-            <div class="meter-track"><div class="meter-fill"></div><div class="meter-mark"></div></div>
-          </div>
+            <meter-track><meter-fill></meter-fill><meter-mark></meter-mark></meter-track>
+          </level-meter>
           <button type="button" class="blow" hidden>Blow out candles</button>
-          <div class="after" hidden>
+          <after-actions hidden>
             <button type="button" class="again">Light the candles again</button>
             <button type="button" class="link own">Make your own cake</button>
-          </div>
+          </after-actions>
           <p class="hint">Made for making wishes ✨</p>
           <button type="button" class="link mic-again">Test the microphone again</button>
-          </div>
-        </div>
+          </cake-screen>
+        </page-wrap>
         <canvas aria-hidden="true"></canvas>
       </main>`;
     this.frostCake();
@@ -175,17 +176,16 @@ class BirthdayCandles extends HTMLElement {
   // Frosting details: drips over the front edge and piped rosettes around the top rim and the base.
   frostCake() {
     const root = this.shadowRoot;
-    const cake = root.querySelector(".cake3d");
+    const cake = root.querySelector("cake-3d");
     cake.style.setProperty("--rx", `${CAKE_RX}cqw`);
     cake.style.setProperty("--ry", `${CAKE_RY}cqw`);
     cake.style.setProperty("--ty", `${CAKE_TOP}cqw`);
-    const drips = root.querySelector(".drips");
+    const drips = root.querySelector("cake-drips");
     const dripCount = 15;
     for (let i = 0; i < dripCount; i++) {
       const angle = Math.PI * (0.06 + 0.88 * (i + 0.5) / dripCount);
       const width = 3.5 + (i * 7 % 3);
-      const drip = document.createElement("div");
-      drip.className = "drip";
+      const drip = document.createElement("cake-drip");
       drip.style.left = `${50 + CAKE_RX * Math.cos(angle) - width / 2}cqw`;
       drip.style.top = `${CAKE_TOP + CAKE_RY * Math.sin(angle) - 1}cqw`;
       drip.style.width = `${width}cqw`;
@@ -196,8 +196,8 @@ class BirthdayCandles extends HTMLElement {
       const spots = Array.from({ length: count }, (_, i) => from + (to - from) * (to - from >= 2 * Math.PI ? i / count : i / (count - 1)));
       spots.sort((a, b) => Math.sin(a) - Math.sin(b)); // back to front
       spots.forEach((angle, i) => {
-        const rosette = document.createElement("div");
-        rosette.className = className;
+        const rosette = document.createElement("cake-rosette");
+        if (className) rosette.className = className;
         rosette.style.left = `${50 + CAKE_RX * Math.cos(angle)}cqw`;
         rosette.style.top = `${centreY + CAKE_RY * Math.sin(angle)}cqw`;
         rosette.style.setProperty("--size", `${size * (0.88 + 0.12 * Math.sin(angle))}cqw`);
@@ -205,8 +205,8 @@ class BirthdayCandles extends HTMLElement {
         container.append(rosette);
       });
     };
-    ring(root.querySelector(".top-border"), 36, 0, 2 * Math.PI, CAKE_TOP, 5.4, "rosette");
-    ring(root.querySelector(".base-border"), 26, -0.12, Math.PI + 0.12, CAKE_TOP + 25, 6.2, "rosette white");
+    ring(root.querySelector("top-border"), 36, 0, 2 * Math.PI, CAKE_TOP, 5.4, "");
+    ring(root.querySelector("base-border"), 26, -0.12, Math.PI + 0.12, CAKE_TOP + 25, 6.2, "white");
   }
 
   // Candles on concentric circles in a unit disc; ring k holds a share of candles proportional to its radius.
@@ -258,17 +258,17 @@ class BirthdayCandles extends HTMLElement {
     const root = this.shadowRoot;
     this.form = root.querySelector("form");
     this.status = root.querySelector(".status");
-    this.candles = root.querySelector(".candles");
+    this.candles = root.querySelector("cake-candles");
     this.blowButton = root.querySelector(".blow");
     this.canvas = root.querySelector("canvas");
     this.meter = root.querySelector(".cake-meter");
-    this.meterFill = this.meter.querySelector(".meter-fill");
-    this.meterMark = this.meter.querySelector(".meter-mark");
+    this.meterFill = this.meter.querySelector("meter-fill");
+    this.meterMark = this.meter.querySelector("meter-mark");
     this.meterLabel = this.meter.querySelector(".meter-label");
-    this.meterTrack = this.meter.querySelector(".meter-track");
+    this.meterTrack = this.meter.querySelector("meter-track");
     this.testMeter = root.querySelector(".test-meter");
-    this.testFill = this.testMeter.querySelector(".meter-fill");
-    this.testMark = this.testMeter.querySelector(".meter-mark");
+    this.testFill = this.testMeter.querySelector("meter-fill");
+    this.testMark = this.testMeter.querySelector("meter-mark");
     this.micText = root.querySelector(".mic-text");
     this.micStart = root.querySelector(".mic-start");
     this.micSkip = root.querySelector(".mic-skip");
@@ -276,13 +276,13 @@ class BirthdayCandles extends HTMLElement {
     this.micHelp = root.querySelector(".mic-help");
     this.micSection = root.querySelector(".mic-test");
     this.micIntro = this.micText.textContent;
-    this.party = root.querySelector(".party");
+    this.party = root.querySelector("cake-screen");
     this.blowDots = [...root.querySelectorAll(".blow-dots li")];
     this.shareButton = root.querySelector(".share");
-    this.reveal = root.querySelector(".reveal");
+    this.reveal = root.querySelector("cake-reveal");
     this.revealText = root.querySelector(".reveal-text");
     this.lightButton = root.querySelector(".light");
-    this.after = root.querySelector(".after");
+    this.after = root.querySelector("after-actions");
     this.againButton = root.querySelector(".again");
     this.ownButton = root.querySelector(".own");
     this.threshold = BirthdayCandles.loadMicTest()?.threshold || 0;
@@ -484,8 +484,7 @@ class BirthdayCandles extends HTMLElement {
     const interval = Math.min(140, 1800 / Math.max(count, 1));
     const { spots, scale: size } = BirthdayCandles.layout(count);
     spots.forEach(({ x, y }, i) => {
-      const candle = document.createElement("div");
-      candle.className = "candle";
+      const candle = document.createElement("cake-candle");
       // Project the unit disc onto the top oval (centre 50,30), keeping clear of the rim.
       candle.style.left = `${50 + x * TOP_RX}cqw`;
       candle.style.top = `${CAKE_TOP + y * TOP_RY}cqw`;
