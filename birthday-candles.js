@@ -112,7 +112,6 @@ class BirthdayCandles extends HTMLElement {
             <ol class="blow-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
             <div class="mic-actions">
               <button type="button" class="mic-start">Start microphone test</button>
-              <button type="button" class="mic-next" hidden>Continue to the cake</button>
               <button type="button" class="link mic-skip">Skip the test</button>
             </div>
             <details class="mic-help">
@@ -273,7 +272,6 @@ class BirthdayCandles extends HTMLElement {
     this.micText = root.querySelector(".mic-text");
     this.micStart = root.querySelector(".mic-start");
     this.micSkip = root.querySelector(".mic-skip");
-    this.micNext = root.querySelector(".mic-next");
     this.micAgain = root.querySelector(".mic-again");
     this.micHelp = root.querySelector(".mic-help");
     this.micSection = root.querySelector(".mic-test");
@@ -317,9 +315,7 @@ class BirthdayCandles extends HTMLElement {
     this.ownButton.addEventListener("click", this.onOwn);
     this.onMicStart = () => this.micTest();
     this.onMicSkip = () => this.skipMicTest();
-    this.onMicNext = () => this.showScreen("party");
     this.onMicAgain = () => this.showScreen("test");
-    this.micNext.addEventListener("click", this.onMicNext);
     this.micAgain.addEventListener("click", this.onMicAgain);
     this.fields.mode.addEventListener("change", this.onModeChange);
     this.form.addEventListener("submit", this.onSubmit);
@@ -335,7 +331,6 @@ class BirthdayCandles extends HTMLElement {
     clearTimeout(this.dropTimer);
     this.micStart.removeEventListener("click", this.onMicStart);
     this.micSkip.removeEventListener("click", this.onMicSkip);
-    this.micNext.removeEventListener("click", this.onMicNext);
     this.micAgain.removeEventListener("click", this.onMicAgain);
     this.fields.mode.removeEventListener("change", this.onModeChange);
     this.form.removeEventListener("submit", this.onSubmit);
@@ -471,6 +466,8 @@ class BirthdayCandles extends HTMLElement {
   light({ count, name, message }) {
     this.celebration = { name, message };
     this.after.hidden = true;
+    this.form.hidden = true;
+    this.micAgain.hidden = true;
     const run = ++this.run;
     this.stopAudio();
     cancelAnimationFrame(this.confettiFrame);
@@ -623,7 +620,6 @@ class BirthdayCandles extends HTMLElement {
     if (screen === "test") {
       this.endMicTest(this.micIntro, "Start microphone test");
       this.blowDots.forEach(dot => dot.classList.remove("done"));
-      this.micNext.hidden = true;
       this.micSkip.hidden = false;
       this.micStart.hidden = false;
     }
@@ -693,11 +689,8 @@ class BirthdayCandles extends HTMLElement {
     BirthdayCandles.saveMicTest({ threshold: this.threshold });
     this.run++;
     this.stopAudio();
-    this.endMicTest("All set! The cake now knows how strong your blow is.", "Test again");
-    this.micStart.hidden = true;
-    this.micSkip.hidden = true;
-    this.micNext.hidden = false;
-    this.micNext.focus();
+    this.showScreen("party");
+    this.status.textContent = "Microphone ready: the cake knows how strong your blow is. Make it yours above!";
   }
 
   skipMicTest() {
@@ -789,6 +782,8 @@ class BirthdayCandles extends HTMLElement {
     const { name, message } = this.celebration;
     this.status.textContent = `${message}${name ? `, ${name}` : ""}!`;
     this.after.hidden = !this.cakeLink;
+    this.form.hidden = !!this.cakeLink;
+    this.micAgain.hidden = !!this.cakeLink;
     this.confetti(message);
   }
 
