@@ -160,6 +160,7 @@ class BirthdayCandles extends HTMLElement {
             <meter-track><meter-fill></meter-fill><meter-mark></meter-mark></meter-track>
           </level-meter>
           <button type="button" class="blow" hidden>Blow out candles</button>
+          <button type="button" class="link cancel" hidden>Cancel</button>
           <after-actions hidden>
             <button type="button" class="again">Light the candles again</button>
             <button type="button" class="link own">Make your own cake</button>
@@ -260,6 +261,7 @@ class BirthdayCandles extends HTMLElement {
     this.status = root.querySelector(".status");
     this.candles = root.querySelector("cake-candles");
     this.blowButton = root.querySelector(".blow");
+    this.cancelButton = root.querySelector(".cancel");
     this.canvas = root.querySelector("canvas");
     this.meter = root.querySelector(".cake-meter");
     this.meterFill = this.meter.querySelector("meter-fill");
@@ -320,6 +322,8 @@ class BirthdayCandles extends HTMLElement {
     this.fields.mode.addEventListener("change", this.onModeChange);
     this.form.addEventListener("submit", this.onSubmit);
     this.blowButton.addEventListener("click", this.onBlow);
+    this.onCancel = () => this.cancel();
+    this.cancelButton.addEventListener("click", this.onCancel);
     this.micStart.addEventListener("click", this.onMicStart);
     this.micSkip.addEventListener("click", this.onMicSkip);
   }
@@ -336,6 +340,7 @@ class BirthdayCandles extends HTMLElement {
     this.form.removeEventListener("submit", this.onSubmit);
     this.form.removeEventListener("input", this.onFieldInput);
     this.blowButton.removeEventListener("click", this.onBlow);
+    this.cancelButton.removeEventListener("click", this.onCancel);
     this.shareButton.removeEventListener("click", this.onShare);
     this.lightButton.removeEventListener("click", this.onLight);
     this.againButton.removeEventListener("click", this.onLight);
@@ -462,11 +467,17 @@ class BirthdayCandles extends HTMLElement {
     this.showScreen(this.micTestDone() ? "party" : "test");
   }
 
+  // Stop the Celebration and go back to the form, or to the Cake link's "Tap to light" screen.
+  cancel() {
+    this.showScreen(this.cakeLink ? "link" : "party");
+  }
+
   // One Celebration: candles appear, are lit, are blown out, and the Message is shown.
   light({ count, name, message }) {
     this.celebration = { name, message };
     this.after.hidden = true;
     this.form.hidden = true;
+    this.cancelButton.hidden = false;
     this.micAgain.hidden = true;
     const run = ++this.run;
     this.stopAudio();
@@ -608,6 +619,7 @@ class BirthdayCandles extends HTMLElement {
     this.reveal.hidden = screen !== "link";
     this.after.hidden = true;
     this.blowButton.hidden = true;
+    this.cancelButton.hidden = true;
     this.candles.replaceChildren();
     if (screen === "party") this.status.textContent = "Your cake is waiting. Make it yours above!";
     if (screen === "link") {
@@ -787,6 +799,7 @@ class BirthdayCandles extends HTMLElement {
     this.status.textContent = `${message}${name ? `, ${name}` : ""}!`;
     this.after.hidden = !this.cakeLink;
     this.form.hidden = !!this.cakeLink;
+    this.cancelButton.hidden = true;
     this.micAgain.hidden = !!this.cakeLink;
     this.confetti(message);
   }
