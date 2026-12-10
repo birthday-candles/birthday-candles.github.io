@@ -40,7 +40,7 @@ class BirthdayCandles extends HTMLElement {
         button:active { transform: translateY(3px); box-shadow: 0 2px 0 #b45f6d; }
         button:disabled { opacity: .55; cursor: default; }
         cake-scene { position: relative; width: min(100%, 560px); margin: 8px auto 0; }
-        .sparkle { position: absolute; color: #f6d58a; font-size: 24px; text-shadow: 0 0 10px #f6d58a99; }
+        cake-sparkle { position: absolute; color: #f6d58a; font-size: 24px; text-shadow: 0 0 10px #f6d58a99; }
         .s1 { top: 12%; left: 2%; } .s2 { top: 22%; right: 1%; font-size: 17px; } .s3 { top: 2%; right: 18%; font-size: 13px; }
         /* The cake is drawn in container units: 1cqw = 1% of the cake's width. --rx, --ry, --ty come from the script. */
         cake-3d { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 100 / 93; }
@@ -58,8 +58,8 @@ class BirthdayCandles extends HTMLElement {
         cake-candles { position: absolute; inset: 0; }
         cake-candle { position: absolute; width: var(--w); height: var(--h); translate: -50% -100%; scale: var(--s); transform-origin: 50% 100%; border-radius: calc(var(--w) * .3) calc(var(--w) * .3) 1px 1px; background: linear-gradient(to right, #0000002a, #0000 35%, #ffffff70 50%, #0000 65%, #0000002a), repeating-linear-gradient(-35deg, var(--color) 0 calc(var(--w) * .6), #fff5e8 0 calc(var(--w) * 1.1)); animation: drop var(--duration) cubic-bezier(.2,.7,.25,1) var(--delay) both; }
         cake-candle::before { content: ""; position: absolute; left: 50%; top: calc(var(--w) * -.55); width: max(1px, calc(var(--w) * .18)); height: calc(var(--w) * .6); translate: -50% 0; background: #4f3a3e; }
-        .flame { position: absolute; left: 50%; top: calc(var(--w) * -2.4); width: calc(var(--w) * 1.1); height: calc(var(--w) * 1.9); margin-left: calc(var(--w) * -.55); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(ellipse at 50% 72%, #fffbe6, #ffc968 55%, #ff9f43); box-shadow: 0 0 calc(var(--w) * 1.6) calc(var(--w) * .5) #ffd78bcc; transform-origin: 50% 100%; animation: flicker .6s ease-in-out infinite alternate; }
-        .out .flame { display: none; }
+        candle-flame { position: absolute; left: 50%; top: calc(var(--w) * -2.4); width: calc(var(--w) * 1.1); height: calc(var(--w) * 1.9); margin-left: calc(var(--w) * -.55); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(ellipse at 50% 72%, #fffbe6, #ffc968 55%, #ff9f43); box-shadow: 0 0 calc(var(--w) * 1.6) calc(var(--w) * .5) #ffd78bcc; transform-origin: 50% 100%; animation: flicker .6s ease-in-out infinite alternate; }
+        .out candle-flame { display: none; }
         @keyframes drop { from { opacity: 0; transform: translateY(-40cqw); } to { opacity: 1; transform: none; } }
         @keyframes flicker { from { transform: rotate(-4deg); } to { transform: rotate(4deg) scaleY(.85); } }
         .status { min-height: 3em; margin: 0 auto 12px; color: #ecd6de; line-height: 1.5; }
@@ -95,8 +95,8 @@ class BirthdayCandles extends HTMLElement {
         .hint { margin-top: 20px; color: #b893a5; font-size: .8rem; }
         canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
         [hidden] { display: none !important; }
-        @media (max-width: 480px) { .wrap { padding-top: 30px; } form { gap: 10px 8px; } label { flex: 1 1 43%; } input, select, input[name="name"] { width: 100%; } form button { width: 100%; } }
-        @media (prefers-reduced-motion: reduce) { .candle, .flame { animation-duration: .01ms; animation-delay: 0ms; animation-iteration-count: 1; } }
+        @media (max-width: 480px) { page-wrap { padding-top: 30px; } form { gap: 10px 8px; } label { flex: 1 1 43%; } input, select, input[name="name"] { width: 100%; } form button { width: 100%; } }
+        @media (prefers-reduced-motion: reduce) { cake-candle, candle-flame { animation-duration: .01ms; animation-delay: 0ms; animation-iteration-count: 1; } }
       </style>
       <main class="page">
         <page-wrap>
@@ -107,7 +107,7 @@ class BirthdayCandles extends HTMLElement {
             <h2 id="mic-title">First, a quick microphone test</h2>
             <p class="mic-text" role="status" aria-live="polite">You'll blow the candles out by blowing at your screen. First we listen to the room for a moment, then you blow 3 times so the cake knows how strong your blow is.</p>
             <level-meter class="test-meter" hidden aria-hidden="true">
-              <span class="meter-label">Microphone level</span>
+              <meter-label>Microphone level</meter-label>
               <meter-track><meter-fill></meter-fill><meter-mark hidden></meter-mark></meter-track>
             </level-meter>
             <ol class="blow-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
@@ -142,7 +142,7 @@ class BirthdayCandles extends HTMLElement {
             <button type="button" class="light">Tap to light the candles</button>
           </cake-reveal>
           <cake-scene aria-hidden="true">
-            <span class="sparkle s1">✳</span><span class="sparkle s2">✦</span><span class="sparkle s3">✦</span>
+            <cake-sparkle class="s1">✳</cake-sparkle><cake-sparkle class="s2">✦</cake-sparkle><cake-sparkle class="s3">✦</cake-sparkle>
             <cake-3d>
               <cake-stand></cake-stand>
               <cake-shadow></cake-shadow>
@@ -156,7 +156,7 @@ class BirthdayCandles extends HTMLElement {
           </cake-scene>
           <p class="status" role="status" aria-live="polite">Your cake is waiting. Make it yours above!</p>
           <level-meter class="cake-meter" hidden aria-hidden="true">
-            <span class="meter-label">Blow strength</span>
+            <meter-label>Blow strength</meter-label>
             <meter-track><meter-fill></meter-fill><meter-mark></meter-mark></meter-track>
           </level-meter>
           <button type="button" class="blow" hidden>Blow out candles</button>
@@ -264,7 +264,7 @@ class BirthdayCandles extends HTMLElement {
     this.meter = root.querySelector(".cake-meter");
     this.meterFill = this.meter.querySelector("meter-fill");
     this.meterMark = this.meter.querySelector("meter-mark");
-    this.meterLabel = this.meter.querySelector(".meter-label");
+    this.meterLabel = this.meter.querySelector("meter-label");
     this.meterTrack = this.meter.querySelector("meter-track");
     this.testMeter = root.querySelector(".test-meter");
     this.testFill = this.testMeter.querySelector("meter-fill");
@@ -495,8 +495,7 @@ class BirthdayCandles extends HTMLElement {
       candle.style.setProperty("--color", colors[i % colors.length]);
       candle.style.setProperty("--duration", `${duration}ms`);
       candle.style.setProperty("--delay", `${i * interval}ms`);
-      const flame = document.createElement("span");
-      flame.className = "flame";
+      const flame = document.createElement("candle-flame");
       candle.append(flame);
       this.candles.append(candle);
     });
